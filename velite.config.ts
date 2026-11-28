@@ -55,8 +55,6 @@ const posts = defineCollection({
       date: s.isodate(),
       tags: s.array(s.string()).default([]),
       motif: s.enum(MOTIFS),
-      series: s.string().optional(),
-      seriesOrder: s.number().optional(),
       draft: s.boolean().default(false),
       toc: s.toc({ maxDepth: 2 }),
       metadata: s.metadata(),

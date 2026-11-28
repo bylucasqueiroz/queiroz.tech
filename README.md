@@ -20,19 +20,18 @@ title: "Circuit Breaker: quando parar de tentar?"
 description: "Entendendo o padrão de resiliência Circuit Breaker e quando utilizá-lo."
 date: "2026-08-05"
 tags: ["system design"]
-motif: "breaker"          # cover diagram, see lib/motifs.ts
-series: "resilience"      # optional, see `series` in lib/posts.ts
-seriesOrder: 3
+motif: "breaker"          # share-image diagram, see lib/motifs.ts
 ---
 ```
 
 - **Categories**: `system-design`, `go`, `dotnet` (`categories` in `lib/posts.ts`).
-- **Covers**: generated from `motif` + category colour (`lib/covers.ts`). The same diagram renders
-  the cards and the Open Graph image (`opengraph-image.tsx` next to the post route).
+- **Share images**: generated from `motif` + category colour (`lib/covers.ts`, `lib/og-cover.tsx`),
+  by `opengraph-image.tsx` next to the post route. The site itself shows no covers.
 - **MDX components**: `<Figure src alt caption />`, `<Callout type="note|tip|warning">`,
   `<GitHubCode url language />`, and ```` ```mermaid ```` blocks.
 
 ## Routing
 
 Every page lives under `/{pt|en}`. `proxy.ts` sends `/` to the visitor's language and redirects the
-old `/posts/{category}/{slug}[-en]` URLs to `/{lang}/blog/{category}/{slug}`.
+old `/posts/{category}/{slug}[-en]` URLs to `/{lang}/blog/{category}/{slug}` and `/{lang}/series` to
+the blog.

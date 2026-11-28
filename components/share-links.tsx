@@ -6,12 +6,22 @@ interface ShareLinksProps {
   url: string
   title: string
   labels: { share: string; copyLink: string; copied: string }
+  /** "column" stacks the links (post margin); "row" puts them side by side. */
+  layout?: "row" | "column"
 }
 
-export default function ShareLinks({ url, title, labels }: ShareLinksProps) {
+const linkClass = "inline-flex min-h-11 items-center gap-1.5 text-fg underline underline-offset-[5px] transition-colors hover:text-muted"
+
+function Arrow() {
+  return (
+    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  )
+}
+
+export default function ShareLinks({ url, title, labels, layout = "row" }: ShareLinksProps) {
   const [copied, setCopied] = useState(false)
-  const linkClass =
-    "flex h-10 items-center rounded-[10px] border border-line px-3.5 text-[13px] font-medium text-fg transition-colors hover:border-muted"
 
   async function copy() {
     try {
@@ -24,42 +34,23 @@ export default function ShareLinks({ url, title, labels }: ShareLinksProps) {
   }
 
   return (
-    <div className="flex items-center gap-2" role="group" aria-label={labels.share}>
-      <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={linkClass}
-      >
-        LinkedIn
-      </a>
-      <a
-        href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={linkClass}
-      >
-        X
-      </a>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? labels.copied : labels.copyLink}
-        title={copied ? labels.copied : labels.copyLink}
-        className="flex size-10 items-center justify-center rounded-[10px] border border-line text-fg transition-colors hover:border-muted"
-      >
-        {copied ? (
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12l5 5L20 7" />
-          </svg>
-        ) : (
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
-            <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
-          </svg>
-        )}
-      </button>
-      <span aria-live="polite" className="sr-only">{copied ? labels.copied : ""}</span>
-    </div>
+    <ul className={layout === "column" ? "flex flex-col items-start" : "flex flex-wrap items-center gap-x-5"} aria-label={labels.share}>
+      <li>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          LinkedIn <Arrow />
+        </a>
+      </li>
+      <li>
+        <a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          X <Arrow />
+        </a>
+      </li>
+      <li>
+        <button type="button" onClick={copy} className={linkClass}>
+          {copied ? labels.copied : labels.copyLink}
+        </button>
+        <span aria-live="polite" className="sr-only">{copied ? labels.copied : ""}</span>
+      </li>
+    </ul>
   )
 }

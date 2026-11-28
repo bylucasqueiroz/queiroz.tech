@@ -1,10 +1,11 @@
 import "../globals.css"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Geist, JetBrains_Mono } from "next/font/google"
+import { Fraunces, Geist, Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@/components/analytics"
+import ChromeGate from "@/components/chrome-gate"
 import SiteHeader from "@/components/site-header"
 import SiteFooter from "@/components/site-footer"
 import { getDictionary, htmlLang, isLang, locales } from "@/lib/i18n"
@@ -13,6 +14,9 @@ import { site } from "@/lib/site"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" })
+// Page titles and the home name (display) and intros and post titles in lists (reading).
+const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: "400", variable: "--font-hanken" })
+const fraunces = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces" })
 
 export const dynamicParams = false
 
@@ -52,11 +56,21 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={htmlLang[lang]} suppressHydrationWarning>
-      <body className={`${geist.variable} ${jetbrainsMono.variable} relative isolate flex min-h-svh flex-col bg-bg font-sans text-fg antialiased`}>
+      <body className={`${geist.variable} ${jetbrainsMono.variable} ${hanken.variable} ${fraunces.variable} relative isolate flex min-h-svh flex-col bg-bg font-sans text-fg antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <SiteHeader lang={lang} searchPosts={searchPosts} languageFallbacks={getLanguageFallbacks(lang)} />
-          <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-6">{children}</main>
-          <SiteFooter lang={lang} />
+          <a
+            href="#content"
+            className="sr-only z-50 rounded-[10px] bg-fg px-4 py-3 text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            {getDictionary(lang).nav.skip}
+          </a>
+          <ChromeGate home={`/${lang}`}>
+            <SiteHeader lang={lang} searchPosts={searchPosts} languageFallbacks={getLanguageFallbacks(lang)} />
+          </ChromeGate>
+          <main id="content" className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-6">{children}</main>
+          <ChromeGate home={`/${lang}`}>
+            <SiteFooter lang={lang} />
+          </ChromeGate>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

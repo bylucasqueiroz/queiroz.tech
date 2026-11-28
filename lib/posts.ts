@@ -22,22 +22,6 @@ export function categoryLabel(category: string) {
   return isCategory(category) ? categories[category].label : category
 }
 
-export const series = {
-  resilience: {
-    title: { pt: "Resiliência na prática", en: "Resilience in practice" },
-    description: {
-      pt: "Como sistemas distribuídos lidam com falhas, de retries a circuit breakers, e quando é hora de parar de insistir.",
-      en: "How distributed systems deal with failure, from retries to circuit breakers, and when it is time to stop insisting.",
-    },
-  },
-} as const
-
-export type SeriesId = keyof typeof series
-
-function isSeriesId(value: string | undefined): value is SeriesId {
-  return value !== undefined && value in series
-}
-
 const byDateDesc = (a: Post, b: Post) => new Date(b.date).getTime() - new Date(a.date).getTime()
 
 export function getPosts(lang: Lang) {
@@ -81,29 +65,9 @@ export function getLanguageFallbacks(lang: Lang): Record<string, string> {
   return fallbacks
 }
 
-export function getSeries(lang: Lang, id: string | undefined) {
-  if (!isSeriesId(id)) return null
-  const items = posts
-    .filter((post) => post.lang === lang && post.series === id)
-    .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0))
-  return {
-    id,
-    title: series[id].title[lang],
-    description: series[id].description[lang],
-    posts: items,
-  }
-}
-
-export function getAllSeries(lang: Lang) {
-  return (Object.keys(series) as SeriesId[])
-    .map((id) => getSeries(lang, id))
-    .filter((entry): entry is NonNullable<typeof entry> => entry !== null && entry.posts.length > 0)
-}
-
-/** Same series first, then same category, then everything else, newest first within each group. */
+/** Same category first, then everything else, newest first within each group. */
 export function getRelated(post: Post, limit = 3) {
-  const rank = (candidate: Post) =>
-    post.series && candidate.series === post.series ? 0 : candidate.category === post.category ? 1 : 2
+  const rank = (candidate: Post) => (candidate.category === post.category ? 0 : 1)
   return getPosts(post.lang)
     .filter((candidate) => candidate.slug !== post.slug)
     .sort((a, b) => rank(a) - rank(b) || byDateDesc(a, b))
@@ -128,4 +92,24 @@ export function formatDate(date: string, lang: Lang, style: "short" | "long" = "
     month: style === "long" ? "long" : "short",
     day: "numeric",
   })
+}
+
+/** "5 ago" / "Aug 5": the list already groups posts by year. */
+export function formatDayMonth(date: string, lang: Lang) {
+  const parts = new Intl.DateTimeFormat(dateLocale[lang], { timeZone: "UTC", day: "numeric", month: "short" }).formatToParts(
+    new Date(date)
+  )
+  const day = parts.find((part) => part.type === "day")?.value ?? ""
+  const month = (parts.find((part) => part.type === "month")?.value ?? "").replace(".", "")
+  return lang === "pt" ? `${day} ${month}` : `${month} ${day}`
+}
+
+/** Posts grouped by publication year, newest year first (posts keep their order). */
+export function groupByYear(list: Post[]) {
+  const groups = new Map<string, Post[]>()
+  for (const post of list) {
+    const year = post.date.slice(0, 4)
+    groups.set(year, [...(groups.get(year) ?? []), post])
+  }
+  return [...groups].map(([year, items]) => ({ year, posts: items }))
 }

@@ -2,9 +2,8 @@ import "katex/dist/katex.min.css"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import Cover from "@/components/cover"
 import { Mdx } from "@/components/mdx-components"
-import { Avatar, PostGrid, categoryText } from "@/components/post-blocks"
+import { PostRows } from "@/components/post-blocks"
 import ShareLinks from "@/components/share-links"
 import { getDictionary, htmlLang, isLang, type Lang } from "@/lib/i18n"
 import {
@@ -12,7 +11,6 @@ import {
   formatDate,
   getPost,
   getRelated,
-  getSeries,
   getTranslation,
   posts,
 } from "@/lib/posts"
@@ -54,10 +52,6 @@ export default async function PostPage({ params }: { params: Params }) {
   const lang: Lang = post.lang
   const t = getDictionary(lang)
   const translation = getTranslation(post)
-  const series = getSeries(lang, post.series)
-  const seriesIndex = series ? series.posts.findIndex((entry) => entry.url === post.url) : -1
-  const previous = series && seriesIndex > 0 ? series.posts[seriesIndex - 1] : null
-  const next = series && seriesIndex < series.posts.length - 1 ? series.posts[seriesIndex + 1] : null
   const related = getRelated(post)
   const toc = post.toc
 
@@ -77,55 +71,66 @@ export default async function PostPage({ params }: { params: Params }) {
     publisher: { "@id": personJsonLd["@id"] },
   }
 
+  const shareLabels = { share: t.post.share, copyLink: t.post.copyLink, copied: t.post.copied }
+  const translationLink = translation && (
+    <Link href={translation.url} hrefLang={translation.lang} className={linkClass}>
+      {t.language.otherLabel} <Arrow />
+    </Link>
+  )
+
+  // Same grid as the blog list: a 160px margin column (where the list shows the year) and the content.
+  const grid = "md:grid md:grid-cols-[160px_minmax(0,1fr)] md:gap-x-10"
+
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="pb-8 pt-12">
-        <nav aria-label={t.post.breadcrumb} className="mb-6 flex flex-wrap gap-2 text-sm text-muted">
-          <Link href={`/${lang}/blog`} className="hover:text-fg">{t.blog.title}</Link>
-          <span aria-hidden="true">/</span>
-          <Link href={`/${lang}/blog/${post.category}`} className={categoryText[post.category] ?? "text-accent"}>
+      <header className={`pb-12 pt-12 sm:pb-16 sm:pt-[72px] ${grid}`}>
+        <p className="flex flex-col items-start text-sm leading-relaxed text-muted md:pt-3">
+          <Link
+            href={`/${lang}/blog/${post.category}`}
+            className="flex min-h-11 items-center text-fg underline underline-offset-4 transition-colors hover:text-muted md:min-h-0"
+          >
             {categoryLabel(post.category)}
           </Link>
-          {series && (
-            <>
-              <span aria-hidden="true">/</span>
-              <Link href={`/${lang}/series#${series.id}`} className="hover:text-fg">{series.title}</Link>
-            </>
-          )}
-        </nav>
-        <h1 className="mb-[18px] max-w-[900px] text-[clamp(34px,4.6vw,54px)] font-bold leading-[1.06] tracking-[-0.035em]">{post.title}</h1>
-        <p className="mb-7 max-w-[62ch] text-xl leading-normal text-muted">{post.description}</p>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Avatar />
-            <div className="flex flex-col gap-0.5">
-              <Link href={`/${lang}/about`} className="text-[15px] font-semibold text-fg">{site.name}</Link>
-              <span className="text-sm text-muted">
-                <time dateTime={post.date}>{formatDate(post.date, lang, "long")}</time> ·{" "}
-                {t.post.readingTime(post.metadata.readingTime)}
-              </span>
-            </div>
-          </div>
-          <ShareLinks
-            url={absoluteUrl(post.url)}
-            title={post.title}
-            labels={{ share: t.post.share, copyLink: t.post.copyLink, copied: t.post.copied }}
-          />
+          <time dateTime={post.date}>{formatDate(post.date, lang, "long")}</time>
+          <span>{t.post.readingTime(post.metadata.readingTime)}</span>
+        </p>
+        <div className="min-w-0">
+          <h1 className="mt-6 max-w-[900px] font-reading text-[clamp(38px,5vw,64px)] leading-[1.04] tracking-[-0.02em] text-balance md:mt-0">
+            {post.title}
+          </h1>
+          <p className="mt-6 max-w-[640px] font-reading text-lg leading-[1.45] text-muted text-pretty sm:mt-7 sm:text-[21px]">
+            {post.description}
+          </p>
         </div>
       </header>
 
-      <Cover motif={post.motif} category={post.category} lang={lang} variant="thumb" className="mb-14 rounded-[18px] border border-line" />
+      <div className={`border-t border-line pb-24 pt-10 md:pt-12 ${grid}`}>
+        <aside className="hidden md:block">
+          <div className="sticky top-8 flex flex-col gap-7 text-[13px]">
+            {toc.length > 0 && (
+              <nav aria-labelledby="toc-title">
+                <h2 id="toc-title" className="mb-1.5 font-medium text-muted">
+                  {t.post.onThisPage}
+                </h2>
+                <TocList items={toc} />
+              </nav>
+            )}
+            <ShareLinks url={absoluteUrl(post.url)} title={post.title} labels={shareLabels} layout="column" />
+            {translationLink}
+          </div>
+        </aside>
 
-      <div className="pb-[72px] lg:grid lg:grid-cols-[minmax(0,720px)_260px] lg:justify-between lg:gap-16">
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-[700px]">
           {toc.length > 0 && (
-            <details className="mb-8 rounded-xl border border-line px-4 py-3 lg:hidden">
-              <summary className="cursor-pointer text-sm font-semibold text-muted">
+            <details className="mb-8 border-b border-line md:hidden">
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-muted">
                 {t.post.onThisPage}
               </summary>
-              <TocList items={toc} />
+              <div className="pb-3 text-sm">
+                <TocList items={toc} />
+              </div>
             </details>
           )}
 
@@ -133,101 +138,28 @@ export default async function PostPage({ params }: { params: Params }) {
             <Mdx content={post.content} lang={lang} />
           </div>
 
-          {post.tags.length > 0 && (
-            <div className="mb-8 mt-12 flex flex-wrap gap-2 border-t border-line pt-7">
-              <span className="py-1.5 pr-1 text-sm text-muted">{t.post.tags}</span>
-              {post.tags.map((tag) => (
-                <span key={tag} className="rounded-full border border-line px-3 py-1.5 text-[13px] text-fg">{tag}</span>
-              ))}
-            </div>
-          )}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 text-sm md:hidden">
+            <ShareLinks url={absoluteUrl(post.url)} title={post.title} labels={shareLabels} />
+            {translationLink}
+          </div>
 
-          {series && (
-            <nav aria-label={series.title} className="mb-8 flex flex-wrap gap-3">
-              {previous ? (
-                <Link href={previous.url} className="flex flex-[1_1_260px] flex-col gap-1.5 rounded-[14px] border border-line px-5 py-[18px] text-fg hover:border-accent">
-                  <span className="text-[13px] text-muted">{t.post.previousInSeries}</span>
-                  <span className="text-base font-semibold leading-snug">{previous.title}</span>
-                </Link>
-              ) : (
-                <SeriesNote label={series.title} text={t.post.firstInSeries} />
-              )}
-              {next ? (
-                <Link href={next.url} className="flex flex-[1_1_260px] flex-col gap-1.5 rounded-[14px] border border-line px-5 py-[18px] text-right text-fg hover:border-accent">
-                  <span className="text-[13px] text-muted">{t.post.nextInSeries}</span>
-                  <span className="text-base font-semibold leading-snug">{next.title}</span>
-                </Link>
-              ) : (
-                <SeriesNote
-                  label={series.title}
-                  text={`${t.post.lastInSeries} · ${t.series.position(seriesIndex + 1, series.posts.length)}`}
-                  alignRight
-                />
-              )}
-            </nav>
-          )}
-
-          <section aria-label={t.post.writtenBy} className="flex flex-wrap gap-5 rounded-2xl border border-line p-6">
-            <Avatar size="lg" />
-            <div className="min-w-0 flex-[1_1_260px]">
-              <div className="mb-0.5 text-[13px] text-muted">{t.post.writtenBy}</div>
-              <div className="mb-2.5 text-lg font-semibold">{site.name}</div>
-              <p className="mb-3 text-[15px] leading-relaxed text-muted">{t.home.bio}</p>
-              <div className="flex gap-4 text-sm font-semibold">
-                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="py-1.5 text-accent">LinkedIn</a>
-                <a href={site.social.github} target="_blank" rel="noopener noreferrer" className="py-1.5 text-accent">GitHub</a>
-                <Link href={`/${lang}/about`} className="py-1.5 text-accent">{t.nav.about}</Link>
-              </div>
-            </div>
+          <section aria-labelledby="author" className="mt-10 border-t border-line pt-8 md:mt-14">
+            <p className="text-sm text-muted">{t.post.writtenBy}</p>
+            <h2 id="author" className="mt-1 text-lg font-medium">{site.name}</h2>
+            <p className="mt-3 max-w-[48ch] font-reading text-lg leading-[1.4] text-muted">{t.home.intro}</p>
+            <ul className="mt-2 flex flex-wrap gap-x-6 text-[15px]">
+              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn <Arrow /></a></li>
+              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" className={linkClass}>GitHub <Arrow /></a></li>
+              <li><Link href={`/${lang}/about`} className={linkClass}>{t.home.aboutMe}</Link></li>
+            </ul>
           </section>
         </div>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-8 flex flex-col gap-7">
-            {toc.length > 0 && (
-              <nav aria-labelledby="toc-title">
-                <h2 id="toc-title" className="mb-3.5 text-sm font-semibold text-muted">
-                  {t.post.onThisPage}
-                </h2>
-                <TocList items={toc} />
-              </nav>
-            )}
-            {series && (
-              <div className="rounded-[14px] border border-line bg-surface p-5">
-                <div className="mb-2 text-sm font-semibold text-cat-sd">
-                  {t.series.label} · {t.series.position(seriesIndex + 1, series.posts.length)}
-                </div>
-                <div className="mb-3 font-semibold">{series.title}</div>
-                <ol className="flex flex-col gap-2 text-sm leading-snug">
-                  {series.posts.map((entry, i) => (
-                    <li key={entry.url}>
-                      {entry.url === post.url ? (
-                        <span aria-current="page" className="font-semibold text-fg">
-                          {String(i + 1).padStart(2, "0")} · {entry.title}
-                        </span>
-                      ) : (
-                        <Link href={entry.url} className="text-muted hover:text-fg">
-                          {String(i + 1).padStart(2, "0")} · {entry.title}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {translation && (
-              <Link href={translation.url} hrefLang={translation.lang} className="py-2 text-sm font-semibold text-accent">
-                {t.language.otherLabel} →
-              </Link>
-            )}
-          </div>
-        </aside>
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="border-t border-line pb-20 pt-14">
-          <h2 id="related" className="mb-7 text-[26px] font-bold tracking-tight">{t.post.related}</h2>
-          <PostGrid posts={related} />
+        <section aria-labelledby="related" className={`pb-24 ${grid}`}>
+          <h2 id="related" className="mb-3 text-sm font-medium text-muted md:mb-0 md:pt-[22px]">{t.post.related}</h2>
+          <PostRows posts={related} />
         </section>
       )}
     </article>
@@ -239,7 +171,7 @@ function TocList({ items }: { items: { title: string; url: string }[] }) {
     <ol className="mt-2 flex flex-col">
       {items.map((item) => (
         <li key={item.url}>
-          <a href={item.url} className="flex items-start gap-2.5 py-[7px] text-sm leading-snug text-muted hover:text-fg">
+          <a href={item.url} className="flex py-1.5 leading-snug text-muted transition-colors hover:text-fg">
             {item.title}
           </a>
         </li>
@@ -248,11 +180,12 @@ function TocList({ items }: { items: { title: string; url: string }[] }) {
   )
 }
 
-function SeriesNote({ label, text, alignRight = false }: { label: string; text: string; alignRight?: boolean }) {
+const linkClass = "inline-flex min-h-11 items-center gap-1.5 underline underline-offset-[5px] transition-colors hover:text-muted"
+
+function Arrow() {
   return (
-    <div className={`flex flex-[1_1_260px] flex-col gap-1.5 rounded-[14px] bg-surface px-5 py-[18px] ${alignRight ? "text-right" : ""}`}>
-      <span className="text-[13px] text-muted">{label}</span>
-      <span className="text-base font-semibold leading-snug">{text}</span>
-    </div>
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
   )
 }

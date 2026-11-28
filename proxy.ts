@@ -24,7 +24,16 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const [first = "", ...rest] = pathname.split("/").filter(Boolean)
 
-  if (isLang(first)) return NextResponse.next()
+  if (isLang(first)) {
+    // The series page was removed; its posts are all on the blog.
+    if (rest[0] === "series") {
+      const url = request.nextUrl.clone()
+      url.pathname = `/${first}/blog`
+      url.hash = ""
+      return NextResponse.redirect(url, 308)
+    }
+    return NextResponse.next()
+  }
 
   const url = request.nextUrl.clone()
 

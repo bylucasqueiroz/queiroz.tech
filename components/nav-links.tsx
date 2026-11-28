@@ -12,22 +12,25 @@ export default function NavLinks({ label, links }: NavLinksProps) {
   const pathname = usePathname()
 
   return (
-    <nav aria-label={label} className="flex flex-wrap gap-1">
-      {links.map(({ href, label }) => {
-        const active = pathname === href || pathname.startsWith(`${href}/`)
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? "page" : undefined}
-            className={`px-3 py-3 text-sm transition-colors ${
-              active ? "font-semibold text-fg" : "font-medium text-muted hover:text-fg"
-            }`}
-          >
-            {label}
-          </Link>
-        )
-      })}
+    <nav aria-label={label}>
+      <ul className="flex gap-4 sm:gap-7">
+        {links.map(({ href, label }) => {
+          const active = pathname === href || pathname.startsWith(`${href}/`)
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 items-center text-[15px] underline-offset-[5px] transition-colors ${
+                  active ? "underline" : "hover:text-muted"
+                }`}
+              >
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

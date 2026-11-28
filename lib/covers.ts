@@ -2,17 +2,15 @@ import type { Lang } from "@/lib/i18n"
 import type { Motif } from "@/lib/motifs"
 
 /**
- * Post covers: the category colour as background, a blueprint grid, and a
- * diagram of the post's subject. The same data renders the web cover
- * (components/cover.tsx) and the Open Graph image (lib/og-cover.tsx).
+ * Share images (lib/og-cover.tsx): the category colour as background, a
+ * blueprint grid, and a diagram of the post's subject.
  *
  * Diagrams live on a 1200×630 canvas; shapes are drawn on the right half so
- * the Open Graph title fits on the left. Cards shift them to the centre.
+ * the Open Graph title fits on the left.
  */
 
 export const COVER_WIDTH = 1200
 export const COVER_HEIGHT = 630
-export const CARD_SHIFT = -240
 
 const coverPalette: Record<string, { background: string; accent: string }> = {
   "system-design": { background: "#3730A3", accent: "#C7D2FE" },

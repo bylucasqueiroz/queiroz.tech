@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import { PageIntro } from "@/components/post-blocks"
 import { getDictionary, isLang } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
 import { site } from "@/lib/site"
-import profile from "@/public/profile.jpg"
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params
@@ -20,6 +18,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   })
 }
 
+const links = [
+  { label: "LinkedIn", href: site.social.linkedin },
+  { label: "GitHub", href: site.social.github },
+  { label: "X", href: site.social.x },
+  { label: "YouTube", href: site.social.youtube },
+  { label: "Credly", href: site.social.credly },
+]
+
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
@@ -28,45 +34,31 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   return (
     <>
       <PageIntro title={t.about.title} />
-
-      <section className="mb-20 flex flex-wrap items-start gap-x-16 gap-y-10">
-        <div className="flex min-w-0 max-w-[68ch] flex-[1_1_480px] flex-col gap-10">
-          <div className="flex flex-col gap-5 text-lg leading-relaxed text-muted">
-            {t.about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <nav aria-label="Social">
-            <ul className="flex flex-wrap gap-3">
-              {[
-                { label: "LinkedIn", href: site.social.linkedin },
-                { label: "GitHub", href: site.social.github },
-                { label: "X", href: site.social.x },
-                { label: "YouTube", href: site.social.youtube },
-                { label: "Credly", href: site.social.credly },
-              ].map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 rounded-[10px] border border-line px-5 text-sm font-semibold text-fg transition-colors hover:border-muted"
-                  >
-                    {link.label}
-                    <span aria-hidden="true" className="text-muted">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      <section className="max-w-[600px] pb-24 pt-4 sm:pt-8">
+        <div className="flex flex-col gap-5 text-lg leading-relaxed text-pretty sm:text-[19px]">
+          {t.about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
-
-        <Image
-          src={profile}
-          alt={site.name}
-          sizes="320px"
-          className="aspect-[4/5] w-full min-w-0 max-w-[320px] flex-[0_1_320px] rounded-[20px] border border-line object-cover"
-        />
+        <nav aria-label={t.home.social} className="mt-10">
+          <ul className="flex flex-wrap gap-x-6 text-[15px]">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-[5px] transition-colors hover:text-muted"
+                >
+                  {link.label}
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
     </>
   )

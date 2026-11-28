@@ -11,17 +11,11 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --color-cat-sd: var(--cat-sd);
-  --color-cat-go: var(--cat-go);
-  --color-cat-dotnet: var(--cat-dotnet);
-
-  /* Brand mark (logo and favicon): a dark terminal tile, the same in both themes. */
-  --color-brand: #0f131a;
-  --color-brand-fg: #e6e8eb;
-  --color-brand-cursor: #5eead4;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-reading: var(--font-fraunces), Georgia, serif;
 }
 
 :root {
@@ -32,10 +26,6 @@
   --line: #e4e7eb;
   --surface: #f5f6f8;
   --accent: #4338ca;
-  --cat-sd: #4338ca;
-  --cat-go: #0f766e;
-  --cat-dotnet: #a21caf;
-  --grid: rgb(67 56 202 / 0.06);
 }
 
 .dark {
@@ -46,24 +36,6 @@
   --line: #262b33;
   --surface: #151920;
   --accent: #a5b4fc;
-  --cat-sd: #a5b4fc;
-  --cat-go: #5eead4;
-  --cat-dotnet: #f0abfc;
-  --grid: rgb(165 180 252 / 0.06);
-}
-
-/* ─── Blueprint grid ──────────────────────────────────────────────
-   The cover diagrams' grid, reused behind the home page and at the top of index pages. */
-.bg-blueprint {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: center top;
-}
-
-.bg-blueprint-fade {
-  mask-image: linear-gradient(to bottom, #000 35%, transparent);
 }
 
 /* ─── Article typography ───────────────────────────────────────── */
@@ -71,7 +43,7 @@
   --tw-prose-body: var(--fg);
   --tw-prose-headings: var(--fg);
   --tw-prose-lead: var(--muted);
-  --tw-prose-links: var(--accent);
+  --tw-prose-links: var(--fg);
   --tw-prose-bold: var(--fg);
   --tw-prose-counters: var(--muted);
   --tw-prose-bullets: var(--muted);
@@ -89,12 +61,17 @@
   scroll-margin-top: 1.5rem;
 }
 
-.prose-site :where(h2) {
-  font-weight: 700;
+/* Headings in the reading serif, like the post title. */
+.prose-site :where(h2, h3) {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .prose-site :where(a) {
   text-underline-offset: 3px;
+  overflow-wrap: anywhere; /* long reference URLs on phones */
 }
 
 .prose-site :where(:not(pre) > code) {

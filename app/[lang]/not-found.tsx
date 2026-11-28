@@ -11,11 +11,14 @@ export default function NotFound() {
   const copy = getDictionary(lang).notFound
 
   return (
-    <section className="py-24">
-      <p className="mb-4 text-sm font-semibold text-muted">404</p>
-      <h1 className="mb-6 text-[clamp(32px,5vw,48px)] font-bold tracking-tight">{copy.title}</h1>
-      <Link href={`/${lang}/blog`} className="font-semibold text-accent">
-        {copy.back} →
+    <section className="pb-24 pt-12 sm:pt-[72px]">
+      <h1 className="-ml-[0.04em] font-display text-[clamp(80px,9.4vw,136px)] leading-[0.8] tracking-[-0.07em]">404</h1>
+      <p className="mt-9 font-reading text-lg leading-[1.4] text-muted sm:mt-16 sm:text-[21px]">{copy.title}</p>
+      <Link
+        href={`/${lang}/blog`}
+        className="mt-6 inline-flex min-h-11 items-center underline underline-offset-[5px] transition-colors hover:text-muted"
+      >
+        {copy.back}
       </Link>
     </section>
   )

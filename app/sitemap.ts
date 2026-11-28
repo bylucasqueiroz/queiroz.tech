@@ -8,7 +8,7 @@ function bothLanguages(path: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/blog", "/series", "/about"]
+  const staticPaths = ["", "/blog", "/about"]
   const categoryPaths = (Object.keys(categories) as Category[])
     .filter((category) => getPostsByCategory("pt", category).length > 0)
     .map((category) => `/blog/${category}`)

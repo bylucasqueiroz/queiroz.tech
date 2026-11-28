@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef, useMemo, useCallback } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 
 export interface SearchPost {
@@ -15,11 +16,12 @@ interface GlobalSearchProps {
   lang: string
   posts: SearchPost[]
   labels: {
-    button: string
     label: string
     placeholder: string
     empty: string
     noResults: string
+    resultOne: string
+    resultMany: string
     navigate: string
     open: string
     close: string
@@ -31,6 +33,7 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
   const [query, setQuery] = useState("")
   const [activeIndex, setActiveIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const router = useRouter()
 
   const results = useMemo(() => {
@@ -48,6 +51,8 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
     setOpen(false)
     setQuery("")
     setActiveIndex(0)
+    // Focus goes back to the button that opened the dialog.
+    triggerRef.current?.focus()
   }, [])
 
   useEffect(() => {
@@ -56,11 +61,11 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
         e.preventDefault()
         setOpen((prev) => !prev)
       }
-      if (e.key === "Escape") close()
+      if (e.key === "Escape" && open) close()
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
-  }, [close])
+  }, [close, open])
 
   useEffect(() => {
     if (open) inputRef.current?.focus()
@@ -80,23 +85,27 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
       setActiveIndex((i) => Math.max(i - 1, 0))
     } else if (e.key === "Enter" && results[activeIndex]) {
       go(results[activeIndex].url)
+    } else if (e.key === "Tab") {
+      // The input is the only focusable control that matters here: keep focus inside the dialog.
+      e.preventDefault()
     }
   }
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={labels.label}
-        className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-[10px] border border-line bg-bg text-sm text-muted transition-colors hover:text-fg sm:pl-3 sm:pr-2.5"
+        aria-haspopup="dialog"
+        className="flex h-11 min-w-11 items-center justify-center gap-2 text-fg transition-colors hover:text-muted"
       >
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
-        <span className="hidden sm:inline">{labels.button}</span>
-        <kbd className="hidden rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[11px] sm:inline">⌘K</kbd>
+        <kbd className="hidden font-sans text-[13px] text-muted sm:inline">⌘K</kbd>
       </button>
 
       {open && (
@@ -117,6 +126,13 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
               <input
                 ref={inputRef}
                 type="search"
+                name="q"
+                autoComplete="off"
+                spellCheck={false}
+                role="combobox"
+                aria-expanded={results.length > 0}
+                aria-controls="search-results"
+                aria-activedescendant={results[activeIndex] ? `search-result-${activeIndex}` : undefined}
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
@@ -125,11 +141,14 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
                 onKeyDown={onKeyDownInput}
                 placeholder={labels.placeholder}
                 aria-label={labels.label}
-                className="flex-1 bg-transparent text-sm text-fg placeholder:text-muted focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted"
               />
             </div>
 
-            <div className="max-h-80 overflow-y-auto">
+            <div className="max-h-80 overflow-y-auto overscroll-contain">
+              <p aria-live="polite" className="sr-only">
+                {query.trim() === "" ? "" : results.length === 0 ? `${labels.noResults} “${query}”` : results.length === 1 ? labels.resultOne : labels.resultMany.replace("{n}", String(results.length))}
+              </p>
               {query.trim() === "" ? (
                 <p className="px-4 py-8 text-center text-xs text-muted">{labels.empty}</p>
               ) : results.length === 0 ? (
@@ -137,18 +156,19 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
                   {labels.noResults} <span className="text-fg">&ldquo;{query}&rdquo;</span>
                 </p>
               ) : (
-                <ul>
+                <ul id="search-results" role="listbox" aria-label={labels.label}>
                   {results.map((post, i) => (
-                    <li key={post.url}>
-                      <button
-                        type="button"
+                    <li key={post.url} id={`search-result-${i}`} role="option" aria-selected={i === activeIndex}>
+                      <Link
+                        href={post.url}
                         className={`flex w-full flex-col items-start gap-0.5 px-4 py-3 text-left transition-colors ${
                           i === activeIndex ? "bg-surface" : ""
                         }`}
+                        tabIndex={-1}
                         onMouseEnter={() => setActiveIndex(i)}
-                        onClick={() => go(post.url)}
+                        onClick={close}
                       >
-                        <span className={`text-sm font-semibold leading-snug ${i === activeIndex ? "text-accent" : "text-fg"}`}>
+                        <span className={`font-reading text-base leading-snug ${i === activeIndex ? "text-muted" : "text-fg"}`}>
                           {highlight(post.title, query)}
                         </span>
                         <span className="line-clamp-1 text-xs text-muted">{highlight(post.description, query)}</span>
@@ -161,7 +181,7 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
                             day: "numeric",
                           })}
                         </span>
-                      </button>
+                      </Link>
                     </li>
                   ))}
                 </ul>

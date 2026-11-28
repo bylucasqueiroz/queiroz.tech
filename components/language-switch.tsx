@@ -27,7 +27,7 @@ export default function LanguageSwitch({ short, label, unavailableLabel, fallbac
       hrefLang={target}
       aria-label={title}
       title={title}
-      className="flex h-11 min-w-11 items-center justify-center rounded-lg text-sm font-semibold text-muted transition-colors hover:text-fg"
+      className="flex h-11 min-w-11 items-center justify-center text-sm font-medium text-muted transition-colors hover:text-fg"
     >
       {short}
     </Link>
