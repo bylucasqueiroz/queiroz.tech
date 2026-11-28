@@ -128,9 +128,9 @@ antigo e ficam só como histórico.
   (`coverPalette`). Nada de cores soltas nos componentes.
 - **Fundo**: branco liso (ou `bg` no tema escuro), sem grade. A grade só existe nas imagens de compartilhamento.
 - **Marca**: no site, o nome em maiúsculas espaçadas ("LUCAS QUEIROZ") no topo de todas as
-  páginas. O símbolo "q_" (prompt de terminal: q em traço e cursor verde-água sobre quadrado escuro)
-  ficou só no favicon (`app/icon.svg`, `app/apple-icon.png`) e, invertido,
-  em `lib/og-cover.tsx`. Mudou um, mude os outros.
+  páginas. O símbolo é um "q" preto, desenhado em traço, sobre quadrado branco.
+  Fica só no favicon (`app/icon.svg`, `app/apple-icon.png`) e nas imagens de compartilhamento
+  (`lib/og-cover.tsx`). Mudou um, mude os outros.
 - **Header e rodapé**: um só de cada para todas as páginas (`site-header.tsx`, `site-footer.tsx`),
   menos a home, que tem o próprio topo. Topo: "LUCAS QUEIROZ" à esquerda; Blog, Sobre (a página
   atual sublinhada), busca (⌘K) e troca de idioma à direita, numa linha só também no celular. Sem
