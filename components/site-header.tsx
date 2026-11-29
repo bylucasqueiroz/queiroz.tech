@@ -15,11 +15,11 @@ export default function SiteHeader({ lang, searchPosts, languageFallbacks }: Sit
   const t = getDictionary(lang)
 
   return (
-    <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-6">
+    <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3 px-6 py-6">
       <Link href={`/${lang}`} className="flex min-h-11 items-center whitespace-nowrap text-sm font-medium uppercase tracking-[0.12em]">
         {site.name}
       </Link>
-      <div className="flex items-center gap-4 sm:gap-7">
+      <div className="flex items-center gap-3 sm:gap-7">
         <NavLinks
           label={t.nav.main}
           links={[

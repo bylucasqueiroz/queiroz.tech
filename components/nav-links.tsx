@@ -13,7 +13,7 @@ export default function NavLinks({ label, links }: NavLinksProps) {
 
   return (
     <nav aria-label={label}>
-      <ul className="flex gap-4 sm:gap-7">
+      <ul className="flex gap-3 sm:gap-7">
         {links.map(({ href, label }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`)
           return (

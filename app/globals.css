@@ -38,6 +38,25 @@
   --accent: #a5b4fc;
 }
 
+/* ─── Home (desktop) ───────────────────────────────────────────────
+ * The home is one frame designed at 1152×808 (the area under the 92px top bar on a 1440×900
+ * screen). --frame-w is the largest width that fits the screen, capped at 1.35× because the
+ * portrait is 1100px wide; --u is one reference pixel. */
+@media (width >= 64rem) {
+  .home {
+    --frame-w: min(100vw - 48px, (100svh - 92px) * 1152 / 808, 1555px);
+    --u: calc(var(--frame-w) / 1152);
+  }
+
+  /* Intro column: its left edge stays beside the ear; at least 280px wide so the two links fit on
+   * one line, growing into the side margin but never closer than 24px to the screen edge. */
+  .home-intro {
+    --w: max(var(--u) * 300, 280px);
+    width: var(--w);
+    left: min(var(--u) * 852, var(--frame-w) + (100vw - var(--frame-w)) / 2 - 24px - var(--w));
+  }
+}
+
 /* ─── Article typography ───────────────────────────────────────── */
 .prose-site {
   --tw-prose-body: var(--fg);

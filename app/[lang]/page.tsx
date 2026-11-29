@@ -51,41 +51,47 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   const linkClass =
     "inline-flex min-h-11 items-center gap-1.5 text-[15px] underline underline-offset-[5px] decoration-1 transition-colors hover:text-muted"
+  const introLinkClass = `${linkClass} lg:text-[length:max(13px,calc(var(--u)*15))]`
 
+  // Desktop: the whole composition is one frame designed at 1152×808 (the area under the top bar at
+  // 1440×900). Every position and size below is a multiple of --u (app/globals.css), so the frame
+  // scales as a whole and the portrait keeps the same place relative to the name on any monitor.
+  // Phones keep the stacked flow: text first, portrait at the bottom.
   return (
-    <section className="relative flex min-h-svh flex-1 flex-col overflow-hidden">
+    <section className="home relative flex min-h-svh flex-1 flex-col overflow-hidden lg:mx-[calc(50%-50vw)] lg:w-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="relative z-10 flex items-center justify-between gap-6 py-6">
+      <header className="relative z-10 flex items-center justify-between gap-6 py-6 lg:mx-auto lg:w-[var(--frame-w)]">
         <Link href={`/${lang}`} aria-current="page" className="flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.12em]">
           {site.name}
         </Link>
-        <div className="flex items-center gap-4">
-          <LanguageSwitch short={t.language.short} label={t.language.otherLabel} unavailableLabel={t.language.unavailable} fallbacks={{}} />
+        {/* Same order and spacing as the site header: language switch always last, on the right. */}
+        <div className="flex items-center gap-3 sm:gap-7">
           <Link href={`/${lang}/blog`} className={linkClass}>
             {t.home.readBlog}
             <Arrow />
           </Link>
+          <LanguageSwitch short={t.language.short} label={t.language.otherLabel} unavailableLabel={t.language.unavailable} fallbacks={{}} />
         </div>
       </header>
 
-      {/* Phones: text first, portrait at the bottom. Desktop: name left, portrait centre, intro right. */}
-      <div className="relative z-10 grid flex-1 content-center gap-y-10 pb-10 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-y-24 lg:pb-24">
-        <p className="flex flex-col lg:col-start-1 lg:row-start-1">
-          <span className="text-[52px] leading-none tracking-[-0.05em] tabular-nums">
-            <sup className="mr-0.5 align-[0.9em] text-2xl">+</sup>
+      <div className="flex flex-1 flex-col lg:absolute lg:bottom-0 lg:left-1/2 lg:h-[calc(var(--u)*808)] lg:w-[var(--frame-w)] lg:-translate-x-1/2">
+      <div className="relative z-10 grid flex-1 content-center gap-y-10 pb-10 pt-6 lg:contents">
+        <p className="flex flex-col lg:absolute lg:left-0 lg:top-[calc(var(--u)*128)] lg:z-10">
+          <span className="text-[52px] leading-none tracking-[-0.05em] tabular-nums lg:text-[length:calc(var(--u)*52)]">
+            <sup className="mr-0.5 align-[0.9em] text-2xl lg:text-[length:calc(var(--u)*24)]">+</sup>
             {t.home.years.value}
           </span>
-          <span className="mt-2.5 text-sm text-muted">{t.home.years.label}</span>
+          <span className="mt-2.5 text-sm text-muted lg:mt-[calc(var(--u)*10)] lg:text-[length:max(12px,calc(var(--u)*14))]">{t.home.years.label}</span>
         </p>
 
-        <div className="lg:col-start-1 lg:row-start-2">
-          <h1 className="-ml-[0.05em] font-display text-[clamp(72px,9.4vw,136px)] leading-[0.8] tracking-[-0.07em]">
+        <div className="lg:absolute lg:left-0 lg:top-[calc(var(--u)*308)] lg:z-10">
+          <h1 className="-ml-[0.05em] font-display text-[clamp(72px,9.4vw,136px)] leading-[0.8] tracking-[-0.07em] lg:text-[length:calc(var(--u)*135.36)]">
             {site.name.split(" ").map((word) => (
               <span key={word} className="block">{word}</span>
             ))}
           </h1>
-          <nav aria-label={t.home.social} className="mt-10">
+          <nav aria-label={t.home.social} className="mt-10 lg:mt-[calc(var(--u)*40)]">
             <ul className="-ml-3 flex">
               {socials.map((s) => (
                 <li key={s.label}>
@@ -106,17 +112,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </nav>
         </div>
 
-        <div className="max-w-[300px] lg:col-start-3 lg:row-start-2 lg:w-[300px] lg:justify-self-end lg:pt-6">
-          <p className="font-reading text-xl leading-[1.35] tracking-[-0.01em]">{t.home.intro}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-5 whitespace-nowrap">
+        <div className="max-w-[300px] home-intro lg:absolute lg:top-[calc(var(--u)*308)] lg:z-10 lg:max-w-none lg:pt-[calc(var(--u)*24)]">
+          <p className="font-reading text-xl leading-[1.35] tracking-[-0.01em] lg:text-[length:max(16px,calc(var(--u)*20))]">{t.home.intro}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 whitespace-nowrap lg:mt-[calc(var(--u)*24)] lg:gap-x-[calc(var(--u)*20)]">
             <li>
-              <Link href={`/${lang}/about`} className={linkClass}>
+              <Link href={`/${lang}/about`} className={introLinkClass}>
                 {t.home.aboutMe}
                 <Arrow />
               </Link>
             </li>
             <li>
-              <a href={latestVideo?.url ?? site.social.youtube} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <a href={latestVideo?.url ?? site.social.youtube} target="_blank" rel="noopener noreferrer" className={introLinkClass}>
                 {latestVideo ? t.home.watchLatest : t.home.youtubeChannel}
                 <Arrow />
               </a>
@@ -130,9 +136,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         src={portrait}
         alt={site.name}
         priority
-        sizes="(min-width: 1024px) 1000px, 100vw"
-        className="relative -mx-6 mt-auto h-auto w-[calc(100%+48px)] max-w-none self-center grayscale-[85%] brightness-[1.03] contrast-[.96] sm:mx-auto sm:w-[560px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[min(84svh,760px)] lg:w-auto lg:-translate-x-[46%]"
+        sizes="(min-width: 1024px) 1100px, 100vw"
+        className="relative -mx-6 mt-auto h-auto w-[calc(100%+48px)] max-w-none self-center grayscale-[85%] brightness-[1.03] contrast-[.96] sm:mx-auto sm:w-[560px] lg:absolute lg:bottom-0 lg:left-[calc(var(--u)*123)] lg:mx-0 lg:mt-0 lg:h-[calc(var(--u)*756)] lg:w-auto"
       />
+      </div>
     </section>
   )
 }

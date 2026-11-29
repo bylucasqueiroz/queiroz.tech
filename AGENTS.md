@@ -26,8 +26,11 @@ no escuro.
     blog". Esquerda: "+8 anos em backend", o nome gigante e os ícones das redes. Centro: a foto
     sem fundo (`public/portrait.png`, quase preto e branco), apoiada na borda de baixo. Direita: a
     apresentação curta em Fraunces, com "Sobre mim" e "Assistir ao último vídeo" (`lib/youtube.ts`,
-    feed público do canal, página regenerada 1x por dia). No celular, texto primeiro e foto
-    embaixo. Não coloque conteúdo do blog na home. Referência: canvas, "Home nova".
+    feed público do canal, página regenerada 1x por dia). No computador, tudo é um quadro só, desenhado em 1152×808
+    (a área sob o topo numa tela de 1440×900), que escala por inteiro conforme a tela: posições e
+    tamanhos são múltiplos de `--u` (`.home` em `app/globals.css`). Assim a foto fica sempre no
+    mesmo lugar em relação ao nome. Não use px soltos nem `vh` nesses elementos. No celular, texto
+    primeiro e foto embaixo. Não coloque conteúdo do blog na home. Referência: canvas, "Home nova".
   - `blog/`: título gigante, descrição, filtro de categorias em texto e a lista de posts agrupada
     por ano, sem capas. `blog/[category]/` usa a mesma lista. `blog/[category]/[slug]/`: o post, na
     mesma grade da lista (coluna de 160px à esquerda, onde a lista mostra o ano). Na margem: categoria,
