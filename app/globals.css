@@ -43,11 +43,16 @@
   }
 
   .action-link {
-    @apply inline-flex min-h-11 min-w-11 items-center gap-1 whitespace-nowrap underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-muted;
+    @apply inline-flex min-h-11 min-w-11 items-center gap-1.5 whitespace-nowrap underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-muted;
   }
 
   a.action-link::after {
-    content: "↗" / "";
+    content: "";
+    width: 0.9375em;
+    height: 0.9375em;
+    flex: none;
+    background-color: currentColor;
+    mask: url("/icons/link-arrow.svg") center / contain no-repeat;
   }
 }
 
