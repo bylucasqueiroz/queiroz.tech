@@ -16,7 +16,7 @@ export default function NotFound() {
       <p className="mt-9 font-reading text-lg leading-[1.4] text-muted sm:mt-16 sm:text-[21px]">{copy.title}</p>
       <Link
         href={`/${lang}/blog`}
-        className="mt-6 inline-flex min-h-11 items-center underline underline-offset-[5px] transition-colors hover:text-muted"
+        className="action-link mt-6"
       >
         {copy.back}
       </Link>

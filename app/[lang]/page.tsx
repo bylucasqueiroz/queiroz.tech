@@ -49,61 +49,57 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     { label: "X", href: site.social.x, icon: "M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.36 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z" },
   ]
 
-  const linkClass =
-    "inline-flex min-h-11 items-center gap-1.5 text-[15px] underline underline-offset-[5px] decoration-1 transition-colors hover:text-muted"
-  const introLinkClass = `${linkClass} lg:text-[length:max(13px,calc(var(--u)*15))]`
-
-  // Desktop: the whole composition is one frame designed at 1152×808 (the area under the top bar at
-  // 1440×900). Every position and size below is a multiple of --u (app/globals.css), so the frame
-  // scales as a whole and the portrait keeps the same place relative to the name on any monitor.
-  // Phones keep the stacked flow: text first, portrait at the bottom.
   return (
-    <section className="home relative flex min-h-svh flex-1 flex-col overflow-hidden lg:mx-[calc(50%-50vw)] lg:w-screen">
+    <section className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <header className="relative z-10 flex items-center justify-between gap-6 py-6 lg:mx-auto lg:w-[var(--frame-w)]">
-        <Link href={`/${lang}`} aria-current="page" className="flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.12em]">
+      <header className="home-header flex items-center justify-between">
+        <Link href={`/${lang}`} aria-current="page" className="site-wordmark">
           {site.name}
         </Link>
-        {/* Same order and spacing as the site header: language switch always last, on the right. */}
-        <div className="flex items-center gap-3 sm:gap-7">
-          <Link href={`/${lang}/blog`} className={linkClass}>
-            {t.home.readBlog}
-            <Arrow />
-          </Link>
-          <LanguageSwitch short={t.language.short} label={t.language.otherLabel} unavailableLabel={t.language.unavailable} fallbacks={{}} />
-        </div>
+        <LanguageSwitch short={t.language.short} label={t.language.otherLabel} unavailableLabel={t.language.unavailable} fallbacks={{}} />
       </header>
 
-      <div className="flex flex-1 flex-col lg:absolute lg:bottom-0 lg:left-1/2 lg:h-[calc(var(--u)*808)] lg:w-[var(--frame-w)] lg:-translate-x-1/2">
-      <div className="relative z-10 grid flex-1 content-center gap-y-10 pb-10 pt-6 lg:contents">
-        <p className="flex flex-col lg:absolute lg:left-0 lg:top-[calc(var(--u)*128)] lg:z-10">
-          <span className="text-[52px] leading-none tracking-[-0.05em] tabular-nums lg:text-[length:calc(var(--u)*52)]">
-            <sup className="mr-0.5 align-[0.9em] text-2xl lg:text-[length:calc(var(--u)*24)]">+</sup>
-            {t.home.years.value}
-          </span>
-          <span className="mt-2.5 text-sm text-muted lg:mt-[calc(var(--u)*10)] lg:text-[length:max(12px,calc(var(--u)*14))]">{t.home.years.label}</span>
+      <div className="home-stage">
+        <h1 className="home-name font-display">
+          {site.name.split(" ").map((word, index) => (
+            <span key={word}>{index > 0 && " "}{word}</span>
+          ))}
+        </h1>
+        <p className="home-years flex flex-col items-start gap-2 text-muted">
+          <span className="home-years-value text-fg"><sup>+</sup>{t.home.years.value}</span>
+          {t.home.years.label}
         </p>
 
-        <div className="lg:absolute lg:left-0 lg:top-[calc(var(--u)*308)] lg:z-10">
-          <h1 className="-ml-[0.05em] font-display text-[clamp(72px,9.4vw,136px)] leading-[0.8] tracking-[-0.07em] lg:text-[length:calc(var(--u)*135.36)]">
-            {site.name.split(" ").map((word) => (
-              <span key={word} className="block">{word}</span>
-            ))}
-          </h1>
-          <nav aria-label={t.home.social} className="mt-10 lg:mt-[calc(var(--u)*40)]">
-            <ul className="-ml-3 flex">
-              {socials.map((s) => (
-                <li key={s.label}>
+        <Image
+          src={portrait}
+          alt={site.name}
+          preload
+          sizes="(max-width: 740px) min(65vw, 370px), min(69vw, 1035px)"
+          className="home-portrait"
+        />
+
+        <div className="home-copy">
+          <p className="home-intro font-reading">{t.home.intro}</p>
+          <nav aria-label={t.nav.main} className="home-links">
+            <Link href={`/${lang}/blog`} className="action-link">{t.home.readBlog}</Link>
+            <Link href={`/${lang}/about`} className="action-link">{t.home.aboutMe}</Link>
+            <a href={latestVideo?.url ?? site.social.youtube} target="_blank" rel="noopener noreferrer" className="action-link">
+              {latestVideo ? t.home.watchLatest : t.home.youtubeChannel}
+            </a>
+          </nav>
+          <nav aria-label={t.home.social} className="home-social">
+            <ul className="flex flex-wrap gap-0.5">
+              {socials.map((social) => (
+                <li key={social.label}>
                   <a
-                    href={s.href}
+                    href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="flex size-11 items-center justify-center text-fg transition-colors hover:text-muted"
+                    aria-label={social.label}
+                    className="flex size-11 items-center justify-center transition-colors hover:text-muted"
                   >
-                    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-                      <path d={s.icon} />
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={social.icon} />
                     </svg>
                   </a>
                 </li>
@@ -111,43 +107,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </ul>
           </nav>
         </div>
-
-        <div className="max-w-[300px] home-intro lg:absolute lg:top-[calc(var(--u)*308)] lg:z-10 lg:max-w-none lg:pt-[calc(var(--u)*24)]">
-          <p className="font-reading text-xl leading-[1.35] tracking-[-0.01em] lg:text-[length:max(16px,calc(var(--u)*20))]">{t.home.intro}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-5 whitespace-nowrap lg:mt-[calc(var(--u)*24)] lg:gap-x-[calc(var(--u)*20)]">
-            <li>
-              <Link href={`/${lang}/about`} className={introLinkClass}>
-                {t.home.aboutMe}
-                <Arrow />
-              </Link>
-            </li>
-            <li>
-              <a href={latestVideo?.url ?? site.social.youtube} target="_blank" rel="noopener noreferrer" className={introLinkClass}>
-                {latestVideo ? t.home.watchLatest : t.home.youtubeChannel}
-                <Arrow />
-              </a>
-            </li>
-          </ul>
-        </div>
       </div>
-
-      {/* Portrait without background, standing on the bottom edge */}
-      <Image
-        src={portrait}
-        alt={site.name}
-        priority
-        sizes="(min-width: 1024px) 1100px, 100vw"
-        className="relative -mx-6 mt-auto h-auto w-[calc(100%+48px)] max-w-none self-center grayscale-[85%] brightness-[1.03] contrast-[.96] sm:mx-auto sm:w-[560px] lg:absolute lg:bottom-0 lg:left-[calc(var(--u)*123)] lg:mx-0 lg:mt-0 lg:h-[calc(var(--u)*756)] lg:w-auto"
-      />
-      </div>
+      <svg aria-hidden="true" className="pointer-events-none absolute size-0">
+        <filter id="home-portrait-edge" colorInterpolationFilters="sRGB">
+          <feMorphology in="SourceAlpha" operator="erode" radius="0.75" result="trimmedAlpha" />
+          <feComposite in="SourceGraphic" in2="trimmedAlpha" operator="in" />
+        </filter>
+      </svg>
     </section>
-  )
-}
-
-function Arrow() {
-  return (
-    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
   )
 }

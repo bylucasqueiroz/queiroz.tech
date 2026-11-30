@@ -21,23 +21,20 @@ no escuro.
 ## Estrutura
 
 - `app/[lang]/`: todas as páginas ficam sob `/pt` ou `/en`. O layout raiz é `app/[lang]/layout.tsx`.
-  - `page.tsx`: home em tela cheia, só apresentação, sem o header e o rodapé do site (escondidos
-    por `components/chrome-gate.tsx`). Topo próprio com "LUCAS QUEIROZ", troca de idioma e "Ler o
-    blog". Esquerda: "+8 anos em backend", o nome gigante e os ícones das redes. Centro: a foto
-    sem fundo (`public/portrait.png`, quase preto e branco), apoiada na borda de baixo. Direita: a
-    apresentação curta em Fraunces, com "Sobre mim" e "Assistir ao último vídeo" (`lib/youtube.ts`,
-    feed público do canal, página regenerada 1x por dia). No computador, tudo é um quadro só, desenhado em 1152×808
-    (a área sob o topo numa tela de 1440×900), que escala por inteiro conforme a tela: posições e
-    tamanhos são múltiplos de `--u` (`.home` em `app/globals.css`). Assim a foto fica sempre no
-    mesmo lugar em relação ao nome. Não use px soltos nem `vh` nesses elementos. No celular, texto
-    primeiro e foto embaixo. Não coloque conteúdo do blog na home. Referência: canvas, "Home nova".
+  - `page.tsx` usa a composição aprovada **Retrato central**. O topo próprio traz a marca
+    e o idioma. Na área principal ficam o nome e o +8 à esquerda, o retrato em preto e branco
+    (`public/portrait.png`) centralizado na base e a apresentação à direita. Abaixo dela vêm
+    “Ler o blog”, “Sobre mim” e “Último vídeo”, depois os ícones das redes. O vídeo vem do feed
+    público em `lib/youtube.ts`, com revalidação diária. No celular, o nome ocupa a primeira
+    linha, o +8 acompanha a foto e a apresentação vem abaixo. O layout adaptável está em
+    `app/globals.css`. A lista de artigos fica no blog.
   - `blog/`: título gigante, descrição, filtro de categorias em texto e a lista de posts agrupada
     por ano, sem capas. `blog/[category]/` usa a mesma lista. `blog/[category]/[slug]/`: o post, na
     mesma grade da lista (coluna de 160px à esquerda, onde a lista mostra o ano). Na margem: categoria,
     data e tempo de leitura ao lado do título; depois índice, compartilhar e "Read in English", fixos
     ao rolar. Texto em até 700px, sem capa no topo. No celular, o índice vira um bloco que abre e
     fecha, e compartilhar vai para o fim do texto. Referência: canvas, "Página do post", opção B.
-  - `about/`: título gigante, dois parágrafos em Geist e as redes como links. Sem foto.
+  - `about/`: título gigante, dois parágrafos em Helvetica Neue e as redes como links. Sem foto.
   - `feed.xml/`.
   - Não existem séries: `/{lang}/series` redireciona com 308 para o blog (`proxy.ts`).
 - `proxy.ts`: manda `/` para o idioma do navegador e redireciona com 308 as URLs antigas
@@ -112,19 +109,19 @@ acusa se faltar alguma parte.
 
 Direção visual: branco, preto e cinza, tipografia grande e muito espaço; sem capas, cartões nem
 botões com borda. O canvas de referência é https://claude.ai/artifact/Ro7iSuGAPLfsgHGf2PFBx7
-(linhas "Home nova", "Outras telas" e "Página do post"). As linhas "Site atual" são do modelo
+(linhas "Outras telas" e "Página do post"). As linhas "Site atual" são do modelo
 antigo e ficam só como histórico.
 
-- **Tipografia** (regra única, sem exceções por página; as três carregam no layout):
-  - Hanken Grotesk (`font-display`), peso normal e letras apertadas: só a palavra gigante de cada
+- **Tipografia** (definida nos tokens de `app/globals.css`):
+  - Helvetica Neue, com alternativas Helvetica e Arial (`font-display`), peso normal e letras apertadas: só a palavra gigante de cada
     página (o nome na home, Blog, categoria, Sobre, 404).
-  - Fraunces (`font-reading`, peso normal): títulos de post em qualquer lugar (lista, busca,
+  - Iowan Old Style, com alternativas Baskerville e Times New Roman (`font-reading`, peso normal): títulos de post em qualquer lugar (lista, busca,
     relacionados, título e subtítulos h2/h3 do post) e frases curtas de apresentação (a da home, a
     descrição do blog, da categoria e do post, a do bloco do autor).
-  - Geist: texto longo (corpo dos posts, parágrafos do Sobre) e toda a interface (topo, links,
+  - Helvetica Neue (`font-sans`): texto longo (corpo dos posts, parágrafos do Sobre) e toda a interface (topo, links,
     datas, rótulos, nome do autor).
   JetBrains Mono só em código, atalhos de teclado e rótulos dentro dos diagramas. Não use Mona Sans, Hubot Sans nem nada da marca GitHub.
-- **Rótulos e categorias**: Geist, em caixa normal, `text-sm` em `muted` (categoria como link
+- **Rótulos e categorias**: Helvetica Neue, em caixa normal, `text-sm` em `muted` (categoria como link
   sublinhado). Nunca monoespaçado em maiúsculas com letras espaçadas: o dono do site considera isso "cara de IA".
 - **Cores**: só os tokens de `app/globals.css` (`bg`, `fg`, `muted`, `line`, `surface`, `accent`), com
   versão clara e escura. As cores por categoria existem só nas imagens de compartilhamento
@@ -137,7 +134,7 @@ antigo e ficam só como histórico.
 - **Header e rodapé**: um só de cada para todas as páginas (`site-header.tsx`, `site-footer.tsx`),
   menos a home, que tem o próprio topo. Topo: "LUCAS QUEIROZ" à esquerda; Blog, Sobre (a página
   atual sublinhada), busca (⌘K) e troca de idioma à direita, numa linha só também no celular. Sem
-  botão de tema: o site segue o tema do sistema. Rodapé: © à esquerda; RSS, LinkedIn e GitHub.
+  botão de tema: o tema inicial é claro. Rodapé: © à esquerda; RSS, LinkedIn e GitHub.
 - **Links**: texto sublinhado com ↗ para ações e links externos (como na home), em vez de botões
   com borda.
 - **Alvos de toque** de pelo menos 44px.

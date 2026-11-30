@@ -73,8 +73,8 @@ export default async function PostPage({ params }: { params: Params }) {
 
   const shareLabels = { share: t.post.share, copyLink: t.post.copyLink, copied: t.post.copied }
   const translationLink = translation && (
-    <Link href={translation.url} hrefLang={translation.lang} className={linkClass}>
-      {t.language.otherLabel} <Arrow />
+    <Link href={translation.url} hrefLang={translation.lang} className="action-link">
+      {t.language.otherLabel}
     </Link>
   )
 
@@ -148,9 +148,9 @@ export default async function PostPage({ params }: { params: Params }) {
             <h2 id="author" className="mt-1 text-lg font-medium">{site.name}</h2>
             <p className="mt-3 max-w-[48ch] font-reading text-lg leading-[1.4] text-muted">{t.home.intro}</p>
             <ul className="mt-2 flex flex-wrap gap-x-6 text-[15px]">
-              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn <Arrow /></a></li>
-              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" className={linkClass}>GitHub <Arrow /></a></li>
-              <li><Link href={`/${lang}/about`} className={linkClass}>{t.home.aboutMe}</Link></li>
+              <li><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className="action-link">LinkedIn</a></li>
+              <li><a href={site.social.github} target="_blank" rel="noopener noreferrer" className="action-link">GitHub</a></li>
+              <li><Link href={`/${lang}/about`} className="action-link">{t.home.aboutMe}</Link></li>
             </ul>
           </section>
         </div>
@@ -177,15 +177,5 @@ function TocList({ items }: { items: { title: string; url: string }[] }) {
         </li>
       ))}
     </ol>
-  )
-}
-
-const linkClass = "inline-flex min-h-11 items-center gap-1.5 underline underline-offset-[5px] transition-colors hover:text-muted"
-
-function Arrow() {
-  return (
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
   )
 }

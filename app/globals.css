@@ -12,49 +12,204 @@
   --color-surface: var(--surface);
   --color-accent: var(--accent);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-reading: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-sans);
+  --font-reading: "Iowan Old Style", Baskerville, "Times New Roman", Times, serif;
 }
 
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --fg: #0f1419;
-  --muted: #59636e;
+  --fg: #111418;
+  --muted: #525960;
   --line: #e4e7eb;
   --surface: #f5f6f8;
-  --accent: #4338ca;
+  --accent: var(--fg);
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #0d1015;
-  --fg: #e6e8eb;
-  --muted: #9ba4ae;
+  --bg: #111315;
+  --fg: #ebebea;
+  --muted: #b4b8bc;
   --line: #262b33;
   --surface: #151920;
-  --accent: #a5b4fc;
 }
 
-/* ─── Home (desktop) ───────────────────────────────────────────────
- * The home is one frame designed at 1152×808 (the area under the 92px top bar on a 1440×900
- * screen). --frame-w is the largest width that fits the screen, capped at 1.35× because the
- * portrait is 1100px wide; --u is one reference pixel. */
-@media (width >= 64rem) {
-  .home {
-    --frame-w: min(100vw - 48px, (100svh - 92px) * 1152 / 808, 1555px);
-    --u: calc(var(--frame-w) / 1152);
+@layer components {
+  .site-wordmark {
+    @apply flex min-h-11 items-center whitespace-nowrap text-xs font-medium uppercase tracking-[0.12em] min-[24rem]:text-sm;
   }
 
-  /* Intro column: its left edge stays beside the ear; at least 280px wide so the two links fit on
-   * one line, growing into the side margin but never closer than 24px to the screen edge. */
-  .home-intro {
-    --w: max(var(--u) * 300, 280px);
-    width: var(--w);
-    left: min(var(--u) * 852, var(--frame-w) + (100vw - var(--frame-w)) / 2 - 24px - var(--w));
+  .action-link {
+    @apply inline-flex min-h-11 min-w-11 items-center gap-1 whitespace-nowrap underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-muted;
   }
+
+  a.action-link::after {
+    content: "↗" / "";
+  }
+}
+
+/* The Home uses the full page width. Reading pages keep the shared content margin. */
+main:has(> .home) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.home {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100svh;
+  --home-gutter: 5.5%;
+}
+
+.home-header {
+  margin-inline: var(--home-gutter);
+  min-height: clamp(4.125rem, 6cqw, 5.375rem);
+}
+
+.home-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 35% 35% 30%;
+  align-items: center;
+  flex: 1;
+  min-height: 26rem;
+  padding-inline: var(--home-gutter);
+}
+
+.home-name,
+.home-years {
+  grid-area: 1 / 1;
+}
+
+.home-name {
+  padding-bottom: min(10cqw, 10rem);
+  font-size: clamp(4rem, 9.8cqw, 9.75rem);
+  line-height: .86;
+  letter-spacing: -.074em;
+}
+
+.home-name span {
+  display: block;
+}
+
+.home-years {
+  margin-top: min(22cqw, 22rem);
+  font-size: clamp(.8125rem, 1cqw, .9375rem);
+  line-height: 1.3;
+}
+
+.home-years-value {
+  font-size: clamp(2.5rem, 3.5cqw, 3.5rem);
+  line-height: .92;
+  letter-spacing: -.06em;
+}
+
+.home-years-value sup {
+  position: static;
+  vertical-align: super;
+  font-size: .48em;
+}
+
+.home-portrait {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(69cqw, 64.6875rem);
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: grayscale(1);
+}
+
+.dark .home-portrait {
+  filter: url(#home-portrait-edge) grayscale(1);
+}
+
+.home-copy {
+  grid-area: 1 / 3;
+  min-width: 0;
+  padding: 0 0 4cqw 2cqw;
+}
+
+.home-intro {
+  font-size: clamp(1.25rem, 1.85cqw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(.875rem, 1.5cqw, 1.5rem);
+  margin-top: 1.2cqw;
+  font-size: clamp(.875rem, 1.1cqw, 1rem);
+}
+
+.home-social {
+  margin: 1.15cqw 0 0 -.75rem;
+}
+
+@container (max-width: 46.25rem) {
+  .home-header {
+    margin-inline: 6%;
+  }
+
+  .home-stage {
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+    min-height: 0;
+    padding: 1.125rem 6% 1rem;
+  }
+
+  .home-name {
+    padding: 0;
+    text-align: center;
+    font-size: clamp(3.0625rem, 11.6cqw, 5.375rem);
+  }
+
+  .home-name span {
+    display: inline;
+  }
+
+  .home-portrait {
+    position: static;
+    grid-area: 2 / 1;
+    justify-self: center;
+    translate: none;
+    width: min(74%, 23.125rem);
+    max-height: none;
+    margin-top: 1rem;
+  }
+
+  .home-years {
+    grid-area: 2 / 1;
+    margin: 0;
+    max-width: 19%;
+    font-size: .75rem;
+  }
+
+  .home-copy {
+    grid-area: 3 / 1;
+    justify-self: center;
+    width: min(100%, 27rem);
+    padding: 1.25rem 0 0;
+  }
+
+  .home-intro {
+    font-size: clamp(1.25rem, 5cqw, 1.5rem);
+  }
+
+  .home-links { margin-top: .5rem; }
+  .home-social { margin-top: .1875rem; }
 }
 
 /* ─── Article typography ───────────────────────────────────────── */
@@ -82,7 +237,7 @@
 
 /* Headings in the reading serif, like the post title. */
 .prose-site :where(h2, h3) {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-reading);
   font-weight: 400;
   letter-spacing: -0.01em;
   text-wrap: balance;

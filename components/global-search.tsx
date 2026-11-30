@@ -105,7 +105,7 @@ export default function GlobalSearch({ lang, posts, labels }: GlobalSearchProps)
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
-        <kbd className="hidden font-sans text-[13px] text-muted sm:inline">⌘K</kbd>
+        <kbd className="hidden font-mono text-[13px] text-muted sm:inline">⌘K</kbd>
       </button>
 
       {open && (

@@ -7,8 +7,6 @@ export interface YouTubeVideo {
   id: string
   title: string
   url: string
-  /** 320×180, 16:9 with no letterboxing. */
-  thumbnail: string
   published: string
 }
 
@@ -41,7 +39,6 @@ export async function getYouTubeVideos(): Promise<YouTubeVideo[]> {
           id,
           title: decodeXml(title),
           url: `https://www.youtube.com/watch?v=${id}`,
-          thumbnail: `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
           published,
         }
       })

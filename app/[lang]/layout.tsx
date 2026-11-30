@@ -1,7 +1,7 @@
 import "../globals.css"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Fraunces, Geist, Hanken_Grotesk, JetBrains_Mono } from "next/font/google"
+import { JetBrains_Mono } from "next/font/google"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@/components/analytics"
@@ -12,11 +12,7 @@ import { getDictionary, htmlLang, isLang, locales } from "@/lib/i18n"
 import { categoryLabel, getLanguageFallbacks, getPosts } from "@/lib/posts"
 import { site } from "@/lib/site"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" })
-// Page titles and the home name (display) and intros and post titles in lists (reading).
-const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: "400", variable: "--font-hanken" })
-const fraunces = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces" })
 
 export const dynamicParams = false
 
@@ -56,8 +52,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={htmlLang[lang]} suppressHydrationWarning>
-      <body className={`${geist.variable} ${jetbrainsMono.variable} ${hanken.variable} ${fraunces.variable} relative isolate flex min-h-svh flex-col bg-bg font-sans text-fg antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className={`${jetbrainsMono.variable} relative isolate flex min-h-svh flex-col bg-bg font-sans text-fg antialiased`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <a
             href="#content"
             className="sr-only z-50 rounded-[10px] bg-fg px-4 py-3 text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
