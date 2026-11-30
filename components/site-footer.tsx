@@ -6,7 +6,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
 
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 pb-8 pt-4 text-sm text-muted">
+      <div className="site-frame flex flex-wrap items-center justify-between gap-x-8 gap-y-2 pb-8 pt-4 text-sm text-muted">
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>

@@ -21,13 +21,19 @@ no escuro.
 ## Estrutura
 
 - `app/[lang]/`: todas as páginas ficam sob `/pt` ou `/en`. O layout raiz é `app/[lang]/layout.tsx`.
-  - `page.tsx` usa a composição aprovada **Retrato central**. O topo próprio traz a marca
-    e o idioma. Na área principal ficam o nome e o +8 à esquerda, o retrato em preto e branco
+  - `page.tsx` usa a composição aprovada **Retrato central**, com o mesmo topo das outras
+    páginas. Na área principal ficam o nome e o +8 à esquerda, o retrato em preto e branco
     (`public/portrait.png`) centralizado na base e a apresentação à direita. Abaixo dela vêm
-    “Ler o blog”, “Sobre mim” e “Último vídeo”, depois os ícones das redes. O vídeo vem do feed
+    “Ler o blog”, “Sobre mim” e “Último vídeo”, um embaixo do outro e encostados nos ícones das
+    redes, que fecham a coluna. O vídeo vem do feed
     público em `lib/youtube.ts`, com revalidação diária. No celular, o nome ocupa a primeira
     linha, o +8 acompanha a foto e a apresentação vem abaixo. O layout adaptável está em
-    `app/globals.css`. A lista de artigos fica no blog.
+    `app/globals.css`: a foto preenche a altura sob o topo, até 1,5rem do menu (`--portrait-h`),
+    limitada só pela largura da coluna de conteúdo. A coluna da apresentação tem 29% para começar
+    depois da orelha direita. Não corte nem esfume a foto. O texto fica em duas linhas comuns: o nome
+    e a apresentação começam na mesma altura, e os ícones das redes ficam na mesma linha de base
+    do "anos em backend", logo abaixo do +8. A
+    distância até a base é medida a partir da foto, então o nome fica sempre na altura do rosto. O nome tem o mesmo tamanho do "Blog" e do "Sobre". A lista de artigos fica no blog.
   - `blog/`: título gigante, descrição, filtro de categorias em texto e a lista de posts agrupada
     por ano, sem capas. `blog/[category]/` usa a mesma lista. `blog/[category]/[slug]/`: o post, na
     mesma grade da lista (coluna de 160px à esquerda, onde a lista mostra o ano). Na margem: categoria,
@@ -131,9 +137,9 @@ antigo e ficam só como histórico.
   páginas. O símbolo é um "q" preto, desenhado em traço, sobre quadrado branco.
   Fica só no favicon (`app/icon.svg`, `app/apple-icon.png`) e nas imagens de compartilhamento
   (`lib/og-cover.tsx`). Mudou um, mude os outros.
-- **Header e rodapé**: um só de cada para todas as páginas (`site-header.tsx`, `site-footer.tsx`),
-  menos a home, que tem o próprio topo. Topo: "LUCAS QUEIROZ" à esquerda; Blog, Sobre (a página
-  atual sublinhada), busca (⌘K) e troca de idioma à direita, numa linha só também no celular. Sem
+- **Header e rodapé**: um só de cada para todas as páginas (`site-header.tsx`, `site-footer.tsx`).
+  A home usa o mesmo topo e não mostra o rodapé. Topo: "LUCAS QUEIROZ" à esquerda; busca (⌘K),
+  Blog, Sobre (a página atual sublinhada) e troca de idioma à direita, numa linha só também no celular. Sem
   botão de tema: o tema inicial é claro. Rodapé: © à esquerda; RSS, LinkedIn e GitHub.
 - **Links**: texto sublinhado com ↗ para ações e links externos (como na home), em vez de botões
   com borda.

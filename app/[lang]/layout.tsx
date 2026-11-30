@@ -60,10 +60,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           >
             {getDictionary(lang).nav.skip}
           </a>
-          <ChromeGate home={`/${lang}`}>
-            <SiteHeader lang={lang} searchPosts={searchPosts} languageFallbacks={getLanguageFallbacks(lang)} />
-          </ChromeGate>
-          <main id="content" className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-6">{children}</main>
+          <SiteHeader lang={lang} searchPosts={searchPosts} languageFallbacks={getLanguageFallbacks(lang)} />
+          <main id="content" className="site-frame flex flex-1 flex-col">{children}</main>
           <ChromeGate home={`/${lang}`}>
             <SiteFooter lang={lang} />
           </ChromeGate>

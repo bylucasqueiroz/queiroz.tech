@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import LanguageSwitch from "@/components/language-switch"
 import { getDictionary, htmlLang, isLang } from "@/lib/i18n"
 import { pageMetadata, personJsonLd } from "@/lib/seo"
 import { site } from "@/lib/site"
@@ -52,14 +51,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <section className="home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="home-header flex items-center justify-between">
-        <Link href={`/${lang}`} aria-current="page" className="site-wordmark">
-          {site.name}
-        </Link>
-        <LanguageSwitch short={t.language.short} label={t.language.otherLabel} unavailableLabel={t.language.unavailable} fallbacks={{}} />
-      </header>
-
-      <div className="home-stage">
+      <div className="site-frame home-stage">
         <h1 className="home-name font-display">
           {site.name.split(" ").map((word, index) => (
             <span key={word}>{index > 0 && " "}{word}</span>
@@ -74,7 +66,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           src={portrait}
           alt={site.name}
           preload
-          sizes="(max-width: 740px) min(65vw, 370px), min(69vw, 1035px)"
+          quality={90}
+          sizes="(max-width: 740px) min(74vw, 370px), 1100px"
           className="home-portrait"
         />
 
@@ -87,26 +80,26 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {latestVideo ? t.home.watchLatest : t.home.youtubeChannel}
             </a>
           </nav>
-          <nav aria-label={t.home.social} className="home-social">
-            <ul className="flex flex-wrap gap-0.5">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex size-11 items-center justify-center transition-colors hover:text-muted"
-                  >
-                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                      <path d={social.icon} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
+        <nav aria-label={t.home.social} className="home-social">
+          <ul className="flex flex-wrap gap-0.5">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex size-11 items-center justify-center transition-colors hover:text-muted"
+                >
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d={social.icon} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <svg aria-hidden="true" className="pointer-events-none absolute size-0">
         <filter id="home-portrait-edge" colorInterpolationFilters="sRGB">
