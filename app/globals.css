@@ -51,6 +51,15 @@
     @apply flex min-h-11 items-center whitespace-nowrap text-xs font-medium uppercase tracking-[0.12em] min-[24rem]:text-sm;
   }
 
+  /* On phones the four header items leave no room for the name on one line: it breaks in two. */
+  @media (width < 30rem) {
+    .site-wordmark {
+      max-width: 5.5em;
+      white-space: normal;
+      line-height: 1.2;
+    }
+  }
+
   .action-link {
     @apply inline-flex min-h-11 min-w-11 items-center gap-1.5 whitespace-nowrap underline decoration-1 underline-offset-[0.3em] transition-colors hover:text-muted;
   }

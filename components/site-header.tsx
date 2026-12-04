@@ -19,12 +19,13 @@ export default function SiteHeader({ lang, searchPosts, languageFallbacks }: Sit
       <Link href={`/${lang}`} className="site-wordmark">
         {site.name}
       </Link>
-      <div className="flex items-center gap-0 min-[24rem]:gap-2 sm:gap-7">
+      <div className="flex items-center gap-0 min-[30rem]:gap-2 sm:gap-7">
         <GlobalSearch lang={lang} posts={searchPosts} labels={t.search} />
         <NavLinks
           label={t.nav.main}
           links={[
             { href: `/${lang}/blog`, label: t.nav.blog },
+            { href: `/${lang}/projects`, label: t.nav.projects },
             { href: `/${lang}/about`, label: t.nav.about },
           ]}
         />

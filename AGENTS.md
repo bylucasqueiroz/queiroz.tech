@@ -40,6 +40,11 @@ no escuro.
     data e tempo de leitura ao lado do título; depois índice, compartilhar e "Read in English", fixos
     ao rolar. Texto em até 700px, sem capa no topo. No celular, o índice vira um bloco que abre e
     fecha, e compartilhar vai para o fim do texto. Referência: canvas, "Página do post", opção B.
+  - `projects/`: título gigante, frase de abertura e três grupos na mesma grade do blog (coluna de
+    160px à esquerda): Produtos (Sonumi, com o status "No ar" na margem e uma segunda linha
+    sobre o que foi construído; o Lifgy entra quando a ideia estiver pronta), Conteúdo (YouTube e blog) e Livros que indico (autor
+    na margem). Todo o conteúdo fica em `lib/i18n.ts` (`projects`). A home continua focada em
+    backend: projetos não entram na home. Referência: canvas, "Projetos e indicações", opção A.
   - `about/`: título gigante, dois parágrafos em Helvetica Neue e as redes como links. Sem foto.
   - `feed.xml/`.
   - Não existem séries: `/{lang}/series` redireciona com 308 para o blog (`proxy.ts`).
@@ -139,7 +144,8 @@ antigo e ficam só como histórico.
   (`lib/og-cover.tsx`). Mudou um, mude os outros.
 - **Header e rodapé**: um só de cada para todas as páginas (`site-header.tsx`, `site-footer.tsx`).
   A home usa o mesmo topo e não mostra o rodapé. Topo: "LUCAS QUEIROZ" à esquerda; busca (⌘K),
-  Blog, Sobre (a página atual sublinhada) e troca de idioma à direita, numa linha só também no celular. Sem
+  Blog, Projetos, Sobre (a página atual sublinhada) e troca de idioma à direita, numa linha só também
+  no celular (abaixo de 30rem o nome quebra em duas linhas para caber). Sem
   botão de tema: o tema inicial é claro. Rodapé: © à esquerda; RSS, LinkedIn e GitHub.
 - **Links**: texto sublinhado com ↗ para ações e links externos (como na home), em vez de botões
   com borda.

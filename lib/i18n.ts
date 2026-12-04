@@ -14,7 +14,7 @@ const pt = {
     description:
       "Sistemas distribuídos, confiabilidade e engenharia de backend: o que acontece quando as coisas precisam continuar de pé.",
   },
-  nav: { blog: "Blog", about: "Sobre", main: "Principal", footer: "Rodapé", skip: "Pular para o conteúdo" },
+  nav: { blog: "Blog", projects: "Projetos", about: "Sobre", main: "Principal", footer: "Rodapé", skip: "Pular para o conteúdo" },
   search: {
     label: "Buscar artigos",
     placeholder: "Buscar artigos…",
@@ -60,6 +60,68 @@ const pt = {
     writtenBy: "Escrito por",
     related: "Continue lendo",
   },
+  projects: {
+    title: "Projetos",
+    description: "O que construo fora do trabalho, do backend ao produto.",
+    products: "Produtos",
+    content: "Conteúdo",
+    books: "Livros que indico",
+    items: [
+      {
+        name: "Sonumi",
+        status: "No ar",
+        description:
+          "Histórias para ler juntos, toda noite. Uma biblioteca de histórias ilustradas para pais lerem com os filhos antes de dormir.",
+        detail: "Produto completo, feito por mim: biblioteca, contas e assinatura.",
+        href: "https://sonumi.com.br",
+        cta: "sonumi.com.br",
+      },
+    ],
+    channels: [
+      {
+        name: "YouTube",
+        status: "Vídeos",
+        description: "Falo sobre engenharia de software, IA e tecnologia.",
+        target: "youtube",
+        cta: "Ver o canal",
+      },
+      {
+        name: "Blog",
+        status: "Artigos",
+        description:
+          "Sistemas distribuídos, confiabilidade e engenharia de backend: o que acontece quando as coisas precisam continuar de pé.",
+        target: "blog",
+        cta: "Ler o blog",
+      },
+    ],
+    bookCta: "Ver o livro",
+    bookList: [
+      {
+        title: "Projetando Sistemas Distribuídos",
+        author: "Brendan Burns",
+        why: "Padrões para montar sistemas distribuídos com contêineres: sidecar, ambassador, filas de trabalho e eleição de líder.",
+        href: "https://link.amazon/B00JFALIh",
+      },
+      {
+        title: "Fundamentos da Arquitetura de Software",
+        author: "Mark Richards e Neal Ford",
+        why: "O mapa da área: estilos de arquitetura, as características que importam e o papel de quem decide.",
+        href: "https://link.amazon/B02cgI9SS",
+      },
+      {
+        title: "Engenharia de IA",
+        author: "Chip Huyen",
+        why: "Como construir aplicações com modelos de base: avaliação, RAG, agentes e ajuste fino.",
+        href: "https://link.amazon/B0e1hvUv5",
+      },
+      {
+        title: "Arquitetura de Software: as partes difíceis",
+        author: "Neal Ford, Mark Richards, Pramod Sadalage e Zhamak Dehghani",
+        why: "Os trade-offs de separar serviços e dados quando não existe resposta certa.",
+        href: "https://link.amazon/B09C2DQh4",
+      },
+    ],
+  },
   about: {
     title: "Sobre",
     paragraphs: [
@@ -77,7 +139,7 @@ const en: Dictionary = {
     description:
       "Distributed systems, reliability and backend engineering: what happens when things need to keep running.",
   },
-  nav: { blog: "Blog", about: "About", main: "Main", footer: "Footer", skip: "Skip to content" },
+  nav: { blog: "Blog", projects: "Projects", about: "About", main: "Main", footer: "Footer", skip: "Skip to content" },
   search: {
     label: "Search posts",
     placeholder: "Search posts…",
@@ -122,6 +184,68 @@ const en: Dictionary = {
     copied: "Link copied",
     writtenBy: "Written by",
     related: "Keep reading",
+  },
+  projects: {
+    title: "Projects",
+    description: "What I build outside work, from the backend to the product.",
+    products: "Products",
+    content: "Content",
+    books: "Books I recommend",
+    items: [
+      {
+        name: "Sonumi",
+        status: "Live",
+        description:
+          "Stories to read together, every night. A library of illustrated stories for parents to read with their kids at bedtime (in Portuguese).",
+        detail: "A complete product, built by me: library, accounts and subscriptions.",
+        href: "https://sonumi.com.br",
+        cta: "sonumi.com.br",
+      },
+    ],
+    channels: [
+      {
+        name: "YouTube",
+        status: "Videos",
+        description: "I talk about software engineering, AI and technology.",
+        target: "youtube",
+        cta: "Watch the channel",
+      },
+      {
+        name: "Blog",
+        status: "Articles",
+        description:
+          "Distributed systems, reliability and backend engineering: what happens when things need to keep running.",
+        target: "blog",
+        cta: "Read the blog",
+      },
+    ],
+    bookCta: "See the book",
+    bookList: [
+      {
+        title: "Designing Distributed Systems",
+        author: "Brendan Burns",
+        why: "Patterns for building distributed systems with containers: sidecar, ambassador, work queues and leader election.",
+        href: "https://link.amazon/B00JFALIh",
+      },
+      {
+        title: "Fundamentals of Software Architecture",
+        author: "Mark Richards and Neal Ford",
+        why: "A map of the field: architecture styles, the characteristics that matter and the role of whoever decides.",
+        href: "https://link.amazon/B02cgI9SS",
+      },
+      {
+        title: "AI Engineering",
+        author: "Chip Huyen",
+        why: "How to build applications on foundation models: evaluation, RAG, agents and fine-tuning.",
+        href: "https://link.amazon/B0e1hvUv5",
+      },
+      {
+        title: "Software Architecture: The Hard Parts",
+        author: "Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani",
+        why: "The trade-offs of splitting services and data when there is no right answer.",
+        href: "https://link.amazon/B09C2DQh4",
+      },
+    ],
   },
   about: {
     title: "About",
