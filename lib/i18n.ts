@@ -125,7 +125,7 @@ const pt = {
   about: {
     title: "Sobre",
     paragraphs: [
-      "Olá! Sou Lucas Queiroz, engenheiro de software com mais de 8 anos de experiência em backend. Trabalho com sistemas distribuídos e gosto da parte do trabalho que vai além do código: arquitetura, confiabilidade e as decisões que sustentam um sistema quando ele cresce.",
+      "Olá! Sou Lucas Queiroz, engenheiro de software com 10 anos de experiência em backend. Trabalho com sistemas distribuídos e gosto da parte do trabalho que vai além do código: arquitetura, confiabilidade e as decisões que sustentam um sistema quando ele cresce.",
       "Este blog é onde organizo o que aprendo nesse caminho. A proposta é falar de sistemas distribuídos na prática, partindo de problemas reais, com explicações claras e sem enrolação. Se quiser conversar, me encontre no LinkedIn.",
     ],
   },
@@ -250,7 +250,7 @@ const en: Dictionary = {
   about: {
     title: "About",
     paragraphs: [
-      "Hi! I'm Lucas Queiroz, a software engineer with more than 8 years of backend experience. I work on distributed systems and enjoy the part of the job that goes beyond code: architecture, reliability and the decisions that hold a system together as it grows.",
+      "Hi! I'm Lucas Queiroz, a software engineer with 10 years of backend experience. I work on distributed systems and enjoy the part of the job that goes beyond code: architecture, reliability and the decisions that hold a system together as it grows.",
       "This blog is where I organise what I learn along the way. The idea is to cover distributed systems in practice, starting from real problems, with clear explanations and no fluff. If you'd like to talk, find me on LinkedIn.",
     ],
   },
